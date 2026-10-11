@@ -1,5 +1,7 @@
 # LightOps
 
+![LightOps brand](docs/brand/logo.svg)
+
 > _Every frame, perfectly named._
 
 A desktop photo file management tool for photographers. Batch rename, copy, or move RAW + JPG photo files based on EXIF shooting date.
