@@ -12,7 +12,7 @@ COPY . .
 RUN pnpm build
 
 # Stage 2: Serve
-FROM nginx:stable-alpine
+FROM nginx:1.30.7-alpine
 
 COPY --from=build /app/dist /usr/share/nginx/html
 
