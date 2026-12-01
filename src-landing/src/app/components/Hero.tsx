@@ -29,7 +29,7 @@ export function Hero() {
       <GradientOrb color="blue" size={450} top="30%" left="80%" delay={4} />
 
       {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-12">
           {/* App icon with glow */}
           <motion.div
