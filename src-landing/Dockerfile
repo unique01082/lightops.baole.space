@@ -18,7 +18,8 @@ COPY --from=build /app/dist /usr/share/nginx/html
 
 # SPA fallback: route all requests to index.html.
 # gzip_proxied any: Caddy in front adds a Via header, and nginx skips compressing proxied requests
-# without it. Vite fingerprints /assets/, so those files can be cached for good.
+# without it. Vite fingerprints /assets/, so those files can be cached for good; index.html (also the
+# SPA fallback) names the current chunks, so it is revalidated on every load.
 RUN printf 'server {\n\
   listen 80;\n\
   server_name _;\n\
@@ -33,6 +34,9 @@ RUN printf 'server {\n\
   location /assets/ {\n\
   try_files $uri =404;\n\
   add_header Cache-Control "public, max-age=31536000, immutable";\n\
+  }\n\
+  location = /index.html {\n\
+  add_header Cache-Control "no-cache";\n\
   }\n\
   location / {\n\
   try_files $uri $uri/ /index.html;\n\
