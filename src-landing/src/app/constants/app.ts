@@ -9,7 +9,7 @@ export const APP_DATA = {
   authorUrl: 'https://baole.space',
   githubRepo: 'https://github.com/unique01082/lightops.baole.space',
   githubReleases: 'https://github.com/unique01082/lightops.baole.space/releases',
-  githubLatestRelease: '#download',
+  githubLatestRelease: 'https://github.com/unique01082/lightops.baole.space/releases/latest',
   latestJsonEndpoint:
     'https://github.com/unique01082/lightops.baole.space/releases/latest/download/latest.json',
   techStack: ['Tauri 2', 'Rust', 'React', 'TypeScript', 'Tailwind CSS'],
