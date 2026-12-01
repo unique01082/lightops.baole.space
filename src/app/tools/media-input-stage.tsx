@@ -1,4 +1,4 @@
-import { FolderOpen, ImagePlus, Images, Trash2, X } from 'lucide-react';
+import { FolderOpen, ImagePlus, Trash2, X } from 'lucide-react';
 import type { DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -45,9 +45,14 @@ function EmptyLightTable({
       </div>
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-44 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[rgb(var(--tool-accent))] opacity-[0.09] blur-[55px]" />
       <div className="relative m-auto flex max-w-sm flex-col items-center px-6 py-10 text-center">
-        <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/15 bg-white/[0.07] shadow-[0_18px_50px_rgba(0,0,0,0.3)]">
-          <Images className="h-6 w-6 text-[rgb(var(--tool-glow))]" strokeWidth={1.5} />
-        </div>
+        {/* The art has a light background baked in, so on this dark stage it sits on a lit plate. */}
+        <img
+          src="/illustrations/empty-light-table.webp"
+          alt=""
+          width={480}
+          height={480}
+          className="h-32 w-32 rounded-[24px] shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_18px_50px_rgb(var(--tool-accent)/0.28)]"
+        />
         <h3 className="mt-4 font-heading text-base font-semibold text-white">
           {t('toolWorkflow.lightTableTitle')}
         </h3>
