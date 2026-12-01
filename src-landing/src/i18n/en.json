@@ -5,7 +5,9 @@
     "howItWorks": "How It Works",
     "changelog": "Changelog",
     "ecosystem": "Part of the baole.space ecosystem",
-    "downloadBtn": "Download"
+    "downloadBtn": "Download",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "badge": "v{{version}} · Free & Open Source · {{license}} License",
