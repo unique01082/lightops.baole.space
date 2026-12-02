@@ -4,7 +4,7 @@ mod storage;
 use commands::*;
 use storage::*;
 use tauri::{
-    menu::{AboutMetadata, Menu, MenuItem, PredefinedMenuItem, Submenu},
+    menu::{Menu, MenuItem, PredefinedMenuItem, Submenu},
     Emitter, Manager,
 };
 
@@ -26,9 +26,12 @@ const MENU_ABOUT: &str = "menu:about";
 const MENU_QUIT: &str = "menu:quit";
 
 fn build_menu<R: tauri::Runtime>(handle: &tauri::AppHandle<R>) -> tauri::Result<Menu<R>> {
+    #[cfg(target_os = "macos")]
     let pkg_info = handle.package_info();
+    #[cfg(target_os = "macos")]
     let config = handle.config();
-    let about_metadata = AboutMetadata {
+    #[cfg(target_os = "macos")]
+    let about_metadata = tauri::menu::AboutMetadata {
         name: Some(pkg_info.name.clone()),
         version: Some(pkg_info.version.to_string()),
         copyright: config.bundle.copyright.clone(),
