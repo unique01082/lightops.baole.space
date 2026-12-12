@@ -100,7 +100,7 @@ export function Navbar() {
             >
               {i18n.language === 'vi' ? 'EN' : 'VI'}
             </button>
-            <GradientButton size="sm" href={APP_DATA.githubLatestRelease} target="_self">
+            <GradientButton size="sm" href={APP_DATA.downloadSection} target="_self">
               {t('nav.downloadBtn')}
             </GradientButton>
 
