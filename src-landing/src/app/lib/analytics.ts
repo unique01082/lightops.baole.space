@@ -32,6 +32,17 @@ function onClick(e: MouseEvent) {
   }
 }
 
+// The landing has a single route, so every hit reports '/' as page and title and only the referrer's origin:
+// document.location, document.referrer and document.title could otherwise carry a query
+// (UTM, OAuth code/state, emails) to Google.
+function analyticsPage() {
+  return { page_path: '/', page_location: `${window.location.origin}/`, page_title: '/' };
+}
+
+function analyticsReferrer() {
+  return document.referrer ? `${new URL(document.referrer).origin}/` : '';
+}
+
 export function initAnalytics() {
   if (!GA_ID) return;
   const s = document.createElement('script');
@@ -44,8 +55,13 @@ export function initAnalytics() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer.push(arguments);
   };
+  // Order matters: the Google tag self-configures on 'js' and sends its own page_view built from the raw
+  // document.location (query included), document.referrer and document.title, ignoring send_page_view on
+  // 'config'. Setting send_page_view:false and the normalized page before 'js' suppresses that hit.
+  window.gtag('set', { ...analyticsPage(), page_referrer: analyticsReferrer(), send_page_view: false });
   window.gtag('js', new Date());
-  // SPA with a single route "/", no router: one page_view on load
-  window.gtag('config', GA_ID);
+  window.gtag('config', GA_ID, { send_page_view: false });
+  // SPA with a single route "/", no router: one manual, normalized page_view on load
+  window.gtag('event', 'page_view', analyticsPage());
   document.addEventListener('click', onClick, { capture: true });
 }
