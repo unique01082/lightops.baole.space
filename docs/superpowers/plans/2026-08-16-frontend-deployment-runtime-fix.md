@@ -42,10 +42,7 @@ Run:
 docker build --progress=plain --tag lightops-frontend:diagnostic src-landing
 ```
 
-Expected: the original image exits 1 at `pnpm install --frozen-lockfile`, with
-`ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING` under Node 18.20.8. After pinning the
-toolchain alone, the build reaches pnpm 10 and exits 1 with
-`ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`. Both failures were recorded locally.
+Expected: the original image exits 1 at `pnpm install --frozen-lockfile`, with `ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING` under Node 18.20.8. After pinning the toolchain alone, the build reaches pnpm 10 and exits 1 with `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`. Both failures were recorded locally.
 
 - [x] **Step 2: Apply the minimal build-configuration change**
 
@@ -77,8 +74,7 @@ Run:
 docker build --no-cache --progress=plain --tag lightops-frontend:verify src-landing
 ```
 
-Expected: exit code 0; `pnpm install --frozen-lockfile`, `pnpm build`, and the
-nginx image export all complete successfully.
+Expected: exit code 0; `pnpm install --frozen-lockfile`, `pnpm build`, and the nginx image export all complete successfully.
 
 - [x] **Step 4: Verify the built image serves the SPA through nginx**
 
@@ -104,8 +100,7 @@ git add src-landing/Dockerfile src-landing/package.json docs/superpowers/specs/2
 git commit --amend -m "fix(deploy): pin frontend build toolchain"
 ```
 
-Expected: one local commit ahead of `origin/main`; the unrelated untracked plan
-remains untracked and absent from the commit.
+Expected: one local commit ahead of `origin/main`; the unrelated untracked plan remains untracked and absent from the commit.
 
 - [ ] **Step 6: Push the single approved mutation**
 
@@ -115,14 +110,11 @@ Run:
 git push origin main
 ```
 
-Expected: one push advances `origin/main`; Dokploy `autoDeploy=true` creates one
-new deployment for the pushed commit. Do not call a manual deploy endpoint.
+Expected: one push advances `origin/main`; Dokploy `autoDeploy=true` creates one new deployment for the pushed commit. Do not call a manual deploy endpoint.
 
 - [ ] **Step 7: Reconcile and verify production read-only**
 
-Using Dokploy MCP, read the exact application and its deployment list until the
-new deployment reaches a terminal state. Then inspect that deployment's logs,
-the application runtime logs, and the HTTP response through published port 5468.
+Using Dokploy MCP, read the exact application and its deployment list until the new deployment reaches a terminal state. Then inspect that deployment's logs, the application runtime logs, and the HTTP response through published port 5468.
 
 Expected:
 
@@ -131,6 +123,4 @@ Expected:
 - application logs contain no startup failure;
 - the published HTTP endpoint returns a successful response.
 
-If the push response or auto-deploy outcome is ambiguous, do not push or deploy
-again. Reconcile live state read-only and prepare a new preflight if another
-mutation is required.
+If the push response or auto-deploy outcome is ambiguous, do not push or deploy again. Reconcile live state read-only and prepare a new preflight if another mutation is required.
