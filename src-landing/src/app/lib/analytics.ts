@@ -32,11 +32,15 @@ function onClick(e: MouseEvent) {
   }
 }
 
-// The landing has a single route, so every hit reports '/' as page and title and only the referrer's origin:
-// document.location, document.referrer and document.title could otherwise carry a query
+// The landing has a single route, so every hit reports '/' as page path and the static document.title, and only the referrer's origin:
+// document.location and document.referrer could otherwise carry a query
 // (UTM, OAuth code/state, emails) to Google.
 function analyticsPage() {
-  return { page_path: '/', page_location: `${window.location.origin}/`, page_title: '/' };
+  return {
+    page_path: '/',
+    page_location: `${window.location.origin}/`,
+    page_title: document.title,
+  };
 }
 
 function analyticsReferrer() {
