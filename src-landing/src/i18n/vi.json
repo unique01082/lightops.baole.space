@@ -5,7 +5,9 @@
     "howItWorks": "Cách hoạt động",
     "changelog": "Lịch sử cập nhật",
     "ecosystem": "Một phần của hệ sinh thái baole.space",
-    "downloadBtn": "Tải xuống"
+    "downloadBtn": "Tải xuống",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
   },
   "hero": {
     "badge": "v{{version}} · Miễn phí & Mã nguồn mở · Giấy phép {{license}}",
