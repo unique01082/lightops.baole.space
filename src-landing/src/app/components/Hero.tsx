@@ -62,7 +62,7 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="flex justify-center mb-6"
           >
-            <BadgePill variant="gradient">
+            <BadgePill variant="gradient" className="max-w-full text-center [text-wrap:balance]">
               🏷️{' '}
               {t('hero.badge', {
                 version: release.version,
