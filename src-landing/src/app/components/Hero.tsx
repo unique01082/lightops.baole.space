@@ -113,7 +113,7 @@ export function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.6 }}
             onClick={scrollToDownload}
-            className="text-white/50 text-sm hover:text-white/70 transition-colors"
+            className="text-white/50 text-sm min-h-6 py-0.5 hover:text-white/70 transition-colors"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             {t('hero.alsoAvailable')}

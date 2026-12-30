@@ -23,7 +23,7 @@ export function Footer() {
             href={APP_DATA.ecosystemHome}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/50 hover:text-white/70 transition-colors text-sm"
+            className="inline-flex items-center min-h-6 text-white/50 hover:text-white/70 transition-colors text-sm"
             style={{ fontFamily: "'Inter', sans-serif" }}
           >
             Part of the <span className="text-violet-400">{APP_DATA.partOfEcosystem}</span>{' '}
@@ -36,7 +36,7 @@ export function Footer() {
               href={APP_DATA.authorUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white/60 transition-colors"
+              className="inline-block min-h-6 hover:text-white/60 transition-colors"
             >
               {APP_DATA.author}
             </a>
