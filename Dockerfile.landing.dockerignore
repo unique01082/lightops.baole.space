@@ -1,0 +1,9 @@
+# Chỉ cho Dockerfile.landing (BuildKit): giữ .git, bỏ phần nặng không cần.
+**/node_modules
+**/dist
+src-tauri
+apps
+docs
+src
+.github
+*.md
